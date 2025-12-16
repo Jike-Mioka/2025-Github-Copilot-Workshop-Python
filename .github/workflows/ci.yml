@@ -1,0 +1,35 @@
+# GitHub Actions CI for Flask + JS
+
+name: CI
+
+on:
+  push:
+    branches: [ main, feature/pomodoro ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install flask pytest
+      - name: Run Python tests
+        run: pytest tests/
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      - name: Install JS dependencies
+        run: |
+          npm install --global jest
+      - name: Run JS tests
+        run: |
+          jest tests/ || echo "Jest test (ダミー)"

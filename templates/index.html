@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ポモドーロタイマー</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script defer src="/static/js/timer.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>ポモドーロタイマー</h1>
+        <form class="settings-form" style="margin-bottom: 18px;">
+            <label>
+                作業時間
+                <input type="number" class="work-minutes" min="1" max="120" value="25" style="width: 48px;"> 分
+            </label>
+            <label style="margin-left: 16px;">
+                休憩時間
+                <input type="number" class="break-minutes" min="1" max="60" value="5" style="width: 48px;"> 分
+            </label>
+            <label style="margin-left: 16px;">
+                長い休憩
+                <input type="number" class="long-break-minutes" min="1" max="60" value="15" style="width: 48px;"> 分
+            </label>
+            <label style="margin-left: 16px;">
+                サイクル数
+                <input type="number" class="cycle-count" min="1" max="10" value="4" style="width: 36px;"> 回
+            </label>
+        </form>
+        <div class="timer-mock">
+            <p class="state-label">作業中</p>
+            <div class="circle-mock">
+                <span class="timer-text">25:00</span>
+                <svg class="progress-ring" width="180" height="180">
+                  <circle class="progress-ring__circle-bg" stroke="#e6e7ef" stroke-width="12" fill="transparent" r="80" cx="90" cy="90"/>
+                  <circle class="progress-ring__circle" stroke="#7266c6" stroke-width="12" fill="transparent" r="80" cx="90" cy="90"/>
+                </svg>
+            </div>
+            <div class="button-row">
+                <button class="start">開始</button>
+                <button class="pause" disabled>一時停止</button>
+                <button class="reset">リセット</button>
+            </div>
+        </div>
+        <div class="progress-mock">
+            <p>今日の進捗 <button class="clear-history" style="float:right;font-size:0.9em;">クリア</button></p>
+            <div class="progress-row">
+                <span class="pomodoro-count">0 完了</span>
+                <span class="focus-time">0分 集中時間</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
